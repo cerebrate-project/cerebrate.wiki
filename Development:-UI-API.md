@@ -9,12 +9,25 @@ The [bootstrap-helper.js]() contains classes providing utility functions to crea
 ## UIFactory usage
 Create and open a toast
 ```js
+// toast(options)
 UI.toast({
     title: 'Title',
     body: 'Body',
     muted: 'Muted',
     variant: 'danger',
     delay: 20000
+})
+```
+
+Create and open a modal
+```js
+// modal(options)
+UI.modal({
+    title: 'Title',
+    bodyHtml: '<b>Body</b>',
+    variant: 'danger',
+    type: 'confirm-warning',
+    cancelText: 'Dismiss modal',
 })
 ```
 
@@ -34,7 +47,7 @@ UI.modalFromURL(
 )
 ```
 
-Fetch the content at the provided url and override the $container's content. $statusNode allows to specify another HTML node to display the loading animation
+Fetch the content at the provided url and override the `$container`'s content. `$statusNode` allows to specify another HTML node to display the loading animation
 ```js
 // reload(url, $container, $statusNode=null)
 UI.reload('/users/index', $('#userIndexTableContainer'), $('#userIndexTable')).then(() => {
@@ -43,8 +56,33 @@ UI.reload('/users/index', $('#userIndexTableContainer'), $('#userIndexTable')).t
 ```
 
 ## Toaster usage
+Usually `UI.toast(options)` should be used as it's basically a shorthand function for the operation below
+```js
+const toast = new Toaster(options);
+toast.makeToast() // build the toast HTML based on the provided options & append to the body
+toast.show()      // Reveal the toast for the specified duration then remove it from the body
+```
 
 ## ModalFactory usage
+Usually `UI.modal(options)` should be used as it's basically a shorthand function for the operation below
+```js
+const modal = new ModalFactory(options);
+modal.makeModal() // build the modal HTML based on the provided options, register listeners & append to the body
+modal.show()      // Reveal the modal then remove it from the body after it's been hidden
+```
+### Callback examples
+1. `Confirm` and `Cancel`
+```js
+UI.modal({
+    title: 'Confirm?',
+    confirm: () => { console.log('confirmed!') },
+    cancel: () => { console.log('canceled') },
+})
+```
+
+2. `APIConfirm` and `APIError`
+
+3. `POSTSuccessCallback` and `POSTFailCallback`
 
 ## OverlayFactory usage
 
