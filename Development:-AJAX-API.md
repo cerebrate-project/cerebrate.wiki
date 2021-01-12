@@ -42,3 +42,5 @@ AJAXApi.quickFetchAndPostForm('/users/toggle/1/enabled).then(json => {
     console.log(json)
 })
 ```
+
+## AJAXApi usage
