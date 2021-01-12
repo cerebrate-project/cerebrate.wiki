@@ -81,8 +81,39 @@ UI.modal({
 ```
 
 2. `APIConfirm` and `APIError`
+`APIConfirm` expects a function that behaves like the `confirm` option but exposes an `AJAXApi` object (where the $statusNode is linked to the modal's button) that can be used to issue requests
+```js
+UI.modal({
+    title: 'Confirm?',
+    APIConfirm: (api) => {
+        return api.quickFetchURL('/foo/bar').then(html => {
+            console.log(html)
+        })
+    },
+    APIError: (closeModalFunction, modalFactory, evt) => {
+        closeModalFunction() // close modal
+        console.log('An error occurred during the submission')
+    },
+})
+
+```
 
 3. `POSTSuccessCallback` and `POSTFailCallback`
+Internally relies on `APIConfirm` to POST the form contained in the modal.
+`POSTSuccessCallback` expects a function to be called after the POST operation was a success
+```js
+UI.modal({
+    title: 'Confirm?',
+    POSTSuccessCallback: (data) => {
+        console.log(data)
+        location.reload()
+    },
+    POSTFailCallback: (errorMessage) => {
+        console.log(errorMessage)
+    },
+})
+
+```
 
 ## OverlayFactory usage
 
