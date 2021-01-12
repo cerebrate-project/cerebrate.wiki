@@ -125,6 +125,7 @@ UI.modal({
 ```
 
 ## OverlayFactory usage
+Usually `UI.overlayUntilResolve(node, promise, overlayOptions)` should be used as it's basically a shorthand function for the operation below
 ```js
 const loadingOverlay = new OverlayFactory(document.getElementById('myButton'), {
     variant: 'warning',
@@ -136,3 +137,13 @@ setTimeout(() => {loadingOverlay.hide()}, 3000)
 ```
 
 ## FormHelper usage
+This class provides a means to inject validation text inside a form
+```js
+const formHelper = new FormValidationHelper(document.getElementById('myForm'))
+formHelper.injectValidationErrors({
+    password: [
+        'Password must be longer than 8 characters',
+        'Password must match the confirm_password field'
+    ]
+})
+```
