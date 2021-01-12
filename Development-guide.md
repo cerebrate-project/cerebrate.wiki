@@ -1,6 +1,6 @@
 # Front-end
 - [AJAX API](https://github.com/cerebrate-project/cerebrate/wiki/Development:-AJAX-API): Provides helpers to perform AJAX requests against cerebrate
-- [UI API](): Provides helpers to perform UI events such as _modal_ or _toast_
+- [UI API](https://github.com/cerebrate-project/cerebrate/wiki/Development:-UI-API): Provides helpers to perform UI events such as _modal_ or _toast_
 
 # Back-end
 ## Views
