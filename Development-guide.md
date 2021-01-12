@@ -1,0 +1,8 @@
+# Front-end
+- [Ajax API](): Provides helpers to perform AJAX requests against cerebrate
+- [UI API](): Provides helpers to perform UI events such as _modal_ or _toast_
+
+# Back-end
+## Views
+- [BootstrapHelper]() Component: Parametrized factory to build bootstrap components
+- [DataFromPathHelper]() Component: Helper to replace strings with data extracted from a [cakephp's utility Hash](https://book.cakephp.org/4/en/core-libraries/hash.html) path
