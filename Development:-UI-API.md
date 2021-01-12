@@ -7,6 +7,40 @@ The [bootstrap-helper.js]() contains classes providing utility functions to crea
 - The `FormHelper` class: Let you interact with a form validation state
 
 ## UIFactory usage
+Create and open a toast
+```js
+UI.toast({
+    title: 'Title',
+    body: 'Body',
+    muted: 'Muted',
+    variant: 'danger',
+    delay: 20000
+})
+```
+
+Create and open a modal from a URL. Additionally a reload URL can be passed to reload the table after a successful operation
+```js
+// openModalFromURL(url, reloadUrl=false, tableId=false)
+openModalFromURL('/users/add', '/users/index', 'table-id-to-reload')
+```
+
+Create and open a modal from a URL where the modal's content is fetched from the provided URL. The callbacks functions will be fired upon modal submission 
+```js
+// modalFromURL(url, POSTSuccessCallback=function(){}, POSTFailCallback=function(){})
+modalFromURL(
+    '/users/add',
+    () => {console.log('success')},
+    () => {console.log('error')}
+)
+```
+
+Fetch the content at the provided url and override the $container's content. $statusNode allows to specify another HTML node to display the loading animation
+```js
+// reload(url, $container, $statusNode=null)
+UI.reload('/users/index', $('#userIndexTableContainer'), $('#userIndexTable')).then(() => {
+    console.log('reload complete')
+})
+```
 
 ## Toaster usage
 
