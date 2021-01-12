@@ -21,13 +21,13 @@ UI.toast({
 Create and open a modal from a URL. Additionally a reload URL can be passed to reload the table after a successful operation
 ```js
 // openModalFromURL(url, reloadUrl=false, tableId=false)
-openModalFromURL('/users/add', '/users/index', 'table-id-to-reload')
+UI.openModalFromURL('/users/add', '/users/index', 'table-id-to-reload')
 ```
 
 Create and open a modal from a URL where the modal's content is fetched from the provided URL. The callbacks functions will be fired upon modal submission 
 ```js
 // modalFromURL(url, POSTSuccessCallback=function(){}, POSTFailCallback=function(){})
-modalFromURL(
+UI.modalFromURL(
     '/users/add',
     () => {console.log('success')},
     () => {console.log('error')}
