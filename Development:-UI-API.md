@@ -41,7 +41,11 @@ Create and open a modal from a URL where the modal's content is fetched from the
 ```js
 // modalFromURL(url, POSTSuccessCallback=function(){}, POSTFailCallback=function(){})
 UI.modalFromURL(
-    '/users/add',
+    '/users/add',const loadingOverlay = new OverlayFactory(clicked, {
+            spinnerVariant: 'dark',
+            spinnerType: 'grow',
+            spinnerSmall: true
+        });
     () => {console.log('success')},
     () => {console.log('error')}
 )
@@ -53,6 +57,11 @@ Fetch the content at the provided url and override the `$container`'s content. `
 UI.reload('/users/index', $('#userIndexTableContainer'), $('#userIndexTable')).then(() => {
     console.log('reload complete')
 })
+```
+Place an overlay onto a node and remove it whenever the promise resolves
+```js
+// overlayUntilResolve(node, promise, overlayOptions={})
+UI.overlayUntilResolve($('#userIndexTable'), AJAXApi.quickFetchURL('/users/index'))
 ```
 
 ## Toaster usage
@@ -116,5 +125,14 @@ UI.modal({
 ```
 
 ## OverlayFactory usage
+```js
+const loadingOverlay = new OverlayFactory(document.getElementById('myButton'), {
+    variant: 'warning',
+    spinnerType: 'grow',
+    spinnerSmall: true
+});
+loadingOverlay.show()
+setTimeout(() => {loadingOverlay.hide()}, 3000)
+```
 
 ## FormHelper usage
