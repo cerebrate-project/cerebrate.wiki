@@ -31,7 +31,7 @@ UI.modal({
 })
 ```
 
-Create and open a modal from a URL. Additionally a reload URL can be passed to reload the table after a successful operation
+Create and open a modal from a URL. Additionally, a reload URL can be passed to reload the table after a successful operation
 ```js
 // openModalFromURL(url, reloadUrl=false, tableId=false)
 UI.openModalFromURL('/users/add', '/users/index', 'table-id-to-reload')
@@ -41,11 +41,7 @@ Create and open a modal from a URL where the modal's content is fetched from the
 ```js
 // modalFromURL(url, POSTSuccessCallback=function(){}, POSTFailCallback=function(){})
 UI.modalFromURL(
-    '/users/add',const loadingOverlay = new OverlayFactory(clicked, {
-            spinnerVariant: 'dark',
-            spinnerType: 'grow',
-            spinnerSmall: true
-        });
+    '/users/add',
     () => {console.log('success')},
     () => {console.log('error')}
 )
@@ -137,7 +133,7 @@ setTimeout(() => {loadingOverlay.hide()}, 3000)
 ```
 
 ## FormHelper usage
-This class provides a means to inject validation text inside a form
+Provides a means to inject validation text inside a form
 ```js
 const formHelper = new FormValidationHelper(document.getElementById('myForm'))
 formHelper.injectValidationErrors({
