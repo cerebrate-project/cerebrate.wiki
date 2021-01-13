@@ -44,3 +44,21 @@ AJAXApi.quickFetchAndPostForm('/users/toggle/1/enabled).then(json => {
 ```
 
 ## AJAXApi usage
+An `AJAXApi` can be passed a configuration object to describe how the feedback should be given to users.
+```js
+// options
+{
+    provideFeedback: true,  // Should a toast be used to provide feedback upon request fulfillment
+    statusNode: false,      // The node on which the loading overlay should be placed
+    errorToastOptions: {},  // Options to be passed to the toaster for error
+    successToastOptions: {} // Options to be passed to the toaster for success
+}
+```
+
+Example
+```js
+const api = new AJAXApi({
+     statusNode: document.getElementById('myButton')
+})
+api.postForm(document.getElementById('myForm'))
+```
