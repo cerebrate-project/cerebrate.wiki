@@ -7,6 +7,8 @@ The [bootstrap-helper.js]() contains classes providing utility functions to crea
 - The `FormHelper` class: Let you interact with a form validation state
 
 ## UIFactory usage
+Exposes shorthand functions for frequently used operations such as opening a toast or loading a modal from an URL without the hurdle of instantiating an object
+
 Create and open a toast
 ```js
 // toast(options)
