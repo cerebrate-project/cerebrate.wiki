@@ -1,5 +1,5 @@
 # Overview
-The [api-helper.js]() Provides helpers to perform AJAX requests against cerebrate. It can provide feedback about the progress of the operation to the user and reload part of the page.
+The [api-helper.js]() Provides helpers to perform AJAX requests against cerebrate. It can provide feedback about the progress of the operation to the user and reload part of the page. It's basically a promise-based wrapper using the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to perform requests.
 
 # Quick functions
 Function commonly used throughout the application
