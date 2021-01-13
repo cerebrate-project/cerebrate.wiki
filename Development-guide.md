@@ -4,5 +4,5 @@
 
 # Back-end
 ## Views
-- [BootstrapHelper]() Component: Parametrized factory to build bootstrap components
+- [BootstrapHelper](https://github.com/cerebrate-project/cerebrate/wiki/Development:-BootstrapHelper-Component) Component: Parametrized factory to build bootstrap components
 - [DataFromPathHelper]() Component: Helper to replace strings with data extracted from a [cakephp's utility Hash](https://book.cakephp.org/4/en/core-libraries/hash.html) path
