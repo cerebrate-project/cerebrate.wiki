@@ -2,7 +2,7 @@
 The [BootstrapHelper.php]() contains classes providing utility functions to create UI components. Its purpose and usage is similar to cakephp's [HtmlHelper](https://book.cakephp.org/4/en/views/helpers/html.html) helper.
 
 ## Bootstrap Tabs
-Tabs can be used to create [navigation](https://getbootstrap.com/docs/4.5/components/navs/) components and can also be integrated into [cards](https://getbootstrap.com/docs/4.5/components/card/).
+Tabs can be used to create [navigation](https://getbootstrap.com/docs/4.5/components/navs/) components that can be integrated into [cards](https://getbootstrap.com/docs/4.5/components/card/).
 
 Various options can be set to modify its style.
 - fill: Should the navigation items occupy all available space
