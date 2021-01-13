@@ -88,6 +88,7 @@ UI.modal({
 ```
 
 2. `APIConfirm` and `APIError`
+
 `APIConfirm` expects a function that behaves like the `confirm` option but exposes an `AJAXApi` object (where the $statusNode is linked to the modal's button) that can be used to issue requests
 ```js
 UI.modal({
