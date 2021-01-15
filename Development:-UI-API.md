@@ -59,7 +59,12 @@ UI.reload('/users/index', $('#userIndexTableContainer'), $('#userIndexTable')).t
 Place an overlay onto a node and remove it whenever the promise resolves
 ```js
 // overlayUntilResolve(node, promise, overlayOptions={})
-UI.overlayUntilResolve($('#userIndexTable'), AJAXApi.quickFetchURL('/users/index'))
+UI.overlayUntilResolve($('#userIndexTable'), AJAXApi.quickFetchURL('/users/index'), {text: 'Fetching user index'})
+    .then(userHtml => {
+        console.log(userHtml);
+    }.catch(error => {
+        console.log(error.message)
+    })
 ```
 
 ## Toaster usage
