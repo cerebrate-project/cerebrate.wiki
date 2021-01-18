@@ -156,8 +156,9 @@ formHelper.injectValidationErrors({
 
 ## HtmlHelper usage
 Provides utility functions to build HTML (or jQuery objects) from a configuration
-1. HTML table
+#### HTML table
 ```js
+// HtmlHelper.table(head=[], body=[], options={}) 
 const $table = HtmlHelper.table(
     ['Header 1', 'Header 2'],
     [
