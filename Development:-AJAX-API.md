@@ -48,11 +48,11 @@ An `AJAXApi` can be passed a configuration object to describe how the feedback s
 ```js
 // options
 {
-    provideFeedback: true,      // Should a toast be used to provide feedback upon request fulfillment
-    statusNode: false,          // The node on which the loading overlay should be placed
-    statusNodeOverlayConfig: {} // The configuration of the overlay applied on the status node
-    errorToastOptions: {},      // Options to be passed to the toaster for error
-    successToastOptions: {}     // Options to be passed to the toaster for success
+    provideFeedback: true,       // Should a toast be used to provide feedback upon request fulfillment
+    statusNode: false,           // The node on which the loading overlay should be placed
+    statusNodeOverlayConfig: {}, // The configuration of the overlay applied on the status node
+    errorToastOptions: {},       // Options to be passed to the toaster for error
+    successToastOptions: {}      // Options to be passed to the toaster for success
 }
 ```
 
