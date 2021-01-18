@@ -5,7 +5,7 @@ The [bootstrap-helper.js]() contains classes providing utility functions to crea
 - The [`ModalFactory`](https://github.com/cerebrate-project/cerebrate/wiki/Development:-UI-API#modalfactory-usage) class: Let you create [bootstrap modals](https://getbootstrap.com/docs/4.5/components/modal/) and manipulate them. It supports callback functions for various events and pre-build templates
 - The [`OverlayFactory`](https://github.com/cerebrate-project/cerebrate/wiki/Development:-UI-API#overlayfactory-usage) class: Let you create overlays on top of existing element. It's usually use to give feedback or simply to tell users that an operation is in progress
 - The [`FormHelper`](https://github.com/cerebrate-project/cerebrate/wiki/Development:-UI-API#formhelper-usage) class: Let you interact with a form validation state
-- The [`HtmlHelper`]() class: Provides utility functions to build HTML (or jQuery objects) such as HTML tables from a configuration.
+- The [`HtmlHelper`](https://github.com/cerebrate-project/cerebrate/wiki/Development:-UI-API#html-table) class: Provides utility functions to build HTML (or jQuery objects) such as HTML tables from a configuration.
 
 ## UIFactory usage
 Exposes shorthand functions for frequently used operations such as opening a toast or loading a modal from an URL without the hurdle of instantiating an object
