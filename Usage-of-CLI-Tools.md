@@ -1,0 +1,127 @@
+# Importing data into Cerebrate using the **importer** CLI tool
+
+Populating Cerebrate with data is straightforward using the built-in **importer** tool available by default on every instance.
+
+## Brief description of the accepted arguments and the configuration file
+The command below provides information about the list of accepted options:
+```bash
+bin/cake Importer --help
+```
+
+- `config`: Path to the file describing the mapping between the incoming data and Cerebrate and its format.
+- `source`: Source of the data to be imported. Can either accept a valid URL or a filepath.
+- `model_class`: Allows to specify the Cerebrate's model in which you want to save the data. Basically, supplying `Organisations` allows you to create new organisations in the system.
+- `primary_key`: Allows to perform data reconciliation to some degree, and thus, avoiding duplicates. If specified, it will join the incoming data with the existing data based on the value taken from this `primary_key`, allowing updates instead of the creation of new entities. A typical use-case would be to use the `uuid` as primary key, or to use the `name` if the former is not available on the incoming dataset.
+
+## Populating brand new data into an empty Cerebrate instance
+The simplest use case of the importer is to import organisations from a file on the disk or an URL on an empty Cerebrate instance.
+
+#### Importing new data from a MISP instance
+```bash
+bin/cake Importer src/Command/config/config-misp-format-organisation.json https://misp.csirt-tooling.org
+```
+
+This is what the ** could look like this:
+```json
+{
+    "format": "json",
+    "mapping": {
+        "name": "{n}.Organisation.name",
+        "uuid": "{n}.Organisation.uuid",
+        "nationality": "{n}.Organisation.nationality"
+    },
+    "sourceHeaders": {
+        "Authorization": "~~YOUR_API_KEY_HERE~~"
+    }
+}
+```
+Notice the `sourceHeaders` which can be used to provide authentication information
+
+
+#### Importing new data from the ENISA CSIRT inventory
+```bash
+bin/cake Importer src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
+```
+
+This is what the *config-enisa-csirts-inventory.json* could look like this:
+```json
+{
+    "format": "json",
+    "mapping": {
+        "name": "data.{n}.short-team-name",
+        "url": "data.{n}.website",
+        "contacts": "data.{n}.email",
+        "ISO 3166-1 Code": "data.{n}.country-code",
+        "website": "data.{n}.website",
+        "enisa-geo-group": "data.{n}.enisa-geo-group",
+        "is-approved": "data.{n}.is_approved",
+        "first-member-type": "data.{n}.first-member-type",
+        "team-name": "data.{n}.team-name",
+        "oes-coverage": "data.{n}.oes-coverage",
+        "enisa-tistatus": "data.{n}.enisa-tistatus",
+        "csirt-network-status": "data.{n}.csirt-network-status",
+        "constituency": "data.{n}.constituency",
+        "establishment": "data.{n}.establishment",
+        "email": "data.{n}.email",
+        "country-name": "data.{n}.country-name",
+        "short-team-name": "data.{n}.short-team-name",
+        "key": "data.{n}.key"
+    },
+    "metaTemplateUUID": "089c68c7-d97e-4f21-a798-159cd10f7864"
+}
+```
+Notice the `metaTemplateUUID` field used to indicates that some fields (such as `enisa-geo-group`) are related to the provided `metaTemplateUUID`.
+
+## Populating data into a Cerebrate instance already containing data
+In most of the cases, whenever an import will be done, it will be on an instance already containing data.
+In order to avoid duplication of entries and to support update of existing records, the tool must be made aware on how to find records to update.
+This can be achieved using the `primary_key` parameter.
+
+#### Importing and merging data from the ENISA CSIRT inventory
+```bash
+bin/cake Importer --primary_key name src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
+```
+This is what the *config-enisa-csirts-inventory.json* could look like this:
+```json
+{
+    "format": "json",
+    "mapping": {
+        "name": "data.{n}.short-team-name",
+        "url": "data.{n}.website",
+        "contacts": "data.{n}.email",
+        // [...] same as config showed above
+        "email": "data.{n}.email",
+        "country-name": {
+            "path": "data.{n}.country-name",
+            "override": false
+        },
+        "short-team-name": "data.{n}.short-team-name",
+        "key": "data.{n}.key"
+    },
+    "metaTemplateUUID": "089c68c7-d97e-4f21-a798-159cd10f7864"
+}
+```
+
+The command above will do the following:
+1. Fetch the remote data from the provided URL
+2. Fetch existing records from the cerebrate instance
+3. Find the matching existing record based on the organisation `name` (coming from `--primary_key name`)  for each entries to be imported
+    - Note: If no existing record exists, there is no need for reconciliation and the entry will be created right away. This behavior can be avoided by passing the `--update-only` parameter.
+4. Create missing fields and update existing one
+    - Note: Notice the slight different mapping for the `country-name`. The `override` flag tells us that this field should not be modified by the imported data
+
+
+## Importing data from MISP and keeping it in sync with ENISA's CSIRT inventory
+One very simple use-case of this importer tool would be to keep a cerebrate instance in sync with both a remote MISP instance and the ENISA's CSIRT inventory.
+With the correct (already provided) configuration passed to the importer tool, this process becomes trivial.
+
+```bash
+# Import data from a MISP instance.
+# (--primary_key uuid) No duplication will occur
+bin/cake Importer --primary_key uuid --yes /var/www/cerebrate/src/Command/config/config-misp-format-organisation.json https://misp.circl.lu/organisations/index.json
+
+# Sync the cerebrate database with ENISA's CSIRT inventory
+# ( --primary_key name) Records reconciliation will be done based on organisation name
+# (--update-only) No entries from ENISA's inventory will be ingested if they don't exist in MISP in the first place
+bin/cake Importer --primary_key name --update-only --yes src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
+```
