@@ -77,7 +77,7 @@ In most of the cases, whenever an import will be done, it will be on an instance
 In order to avoid duplication of entries and to support update of existing records, the tool must be made aware on how to find records to update.
 This can be achieved using the `primary_key` parameter.
 
-#### Importing and merging data from the ENISA CSIRT inventory
+### Importing and merging data from the ENISA CSIRT inventory
 ```bash
 bin/cake Importer --primary_key name src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
 ```
@@ -110,8 +110,8 @@ The command above will do the following:
 4. Create missing fields and update existing one
     - Note: Notice the slight different mapping for the `country-name`. The `override` flag tells us that this field should not be modified by the imported data
 
-
-## Importing data from MISP and keeping it in sync with ENISA's CSIRT inventory
+## Use-cases
+#### Importing data from MISP and keeping it in sync with ENISA's CSIRT inventory
 One very simple use-case of this importer tool would be to keep a cerebrate instance in sync with both a remote MISP instance and the ENISA's CSIRT inventory.
 With the correct (already provided) configuration passed to the importer tool, this process becomes trivial.
 
@@ -125,3 +125,15 @@ bin/cake Importer --primary_key uuid --yes /var/www/cerebrate/src/Command/config
 # (--update-only) No entries from ENISA's inventory will be ingested if they don't exist in MISP in the first place
 bin/cake Importer --primary_key name --update-only --yes src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
 ```
+
+#### Importing data from ENISA's CSIRT inventory and overriding Cerebrate's uuid by uuid coming from MISP
+This example is the opposite of the one described above. Cerebrate will first ingest data coming from the ENISA's CSIRT inventory and then use MISP's organisation UUID instead of the automatically generated one.
+
+```bash
+# Import data from a MISP ENISA's CSIRT inventory
+bin/cake Importer --yes src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
+
+# Sync the UUID
+bin/cake Importer --primary_key name --update-only --yes /var/www/cerebrate/src/Command/config/config-misp-format-organisation.json https://misp.circl.lu/organisations/index.json
+```
+
