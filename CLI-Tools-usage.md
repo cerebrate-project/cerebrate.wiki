@@ -136,4 +136,5 @@ bin/cake Importer --yes src/Command/config/config-enisa-csirts-inventory.json ht
 # Sync the UUID
 bin/cake Importer --primary_key name --update-only --yes /var/www/cerebrate/src/Command/config/config-misp-format-organisation.json https://misp.circl.lu/organisations/index.json
 ```
-
+## Limitation
+One limitation of the importer tool lies in how the existing data and incoming data is joined. Currently the join point is done through a strict string match on the value extracted from the `primary_key` field. That leads the tool to skip slightly different entries even though they are the same. For example, if cerebrate has an organisation record `CERT EU` and the incoming data refers to that exact organisation as `CERT-EU`, there will be no match and the entry will be skipped.
