@@ -10,7 +10,7 @@ bin/cake Importer --help
 
 - `config`: Path to the file describing the mapping between the incoming data and Cerebrate and its format.
 - `source`: Source of the data to be imported. Can either accept a valid URL or a filepath.
-- `model_class`: Allows to specify the Cerebrate's model in which you want to save the data. Basically, supplying `Organisations` allows you to create new organisations in the system.
+- `model_class`: Allows to specify the Cerebrate's model in which you want to save the data. Basically, supplying `--model_class Organisations` allows you to create new organisations in the system.
 - `primary_key`: Allows to perform data reconciliation to some degree, and thus, avoiding duplicates. If specified, it will join the incoming data with the existing data based on the value taken from this `primary_key`, allowing updates instead of the creation of new entities. A typical use-case would be to use the `uuid` as primary key, or to use the `name` if the former is not available on the incoming dataset.
 
 ## Populating brand new data into an empty Cerebrate instance
