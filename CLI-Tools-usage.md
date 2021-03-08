@@ -82,7 +82,7 @@ This can be achieved using the `primary_key` parameter.
 bin/cake Importer --primary_key name src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
 ```
 This is what the *config-enisa-csirts-inventory.json* could look like this:
-```json
+```js
 {
     "format": "json",
     "mapping": {
@@ -138,3 +138,34 @@ bin/cake Importer --primary_key name --update-only --yes /var/www/cerebrate/src/
 ```
 ## Limitation
 One limitation of the importer tool lies in how the existing data and incoming data is joined. Currently the join point is done through a strict string match on the value extracted from the `primary_key` field. That leads the tool to skip slightly different entries even though they are the same. For example, if cerebrate has an organisation record `CERT EU` and the incoming data refers to that exact same organisation as `CERT-EU`, there will be no match and the entry will be skipped.
+
+# Overriding data in Cerebrate using the **FieldSquasher** CLI tool
+Even though the **importer** CLI tool support a lightweight method to override data thanks to the `primary_key` argument, the primary goal of the tool is to new data into cerebrate. The purpose of the **FieldSquasher** tool is to override specific fields but it features a more flexible way to join existing data with the incoming data.
+
+## Explained example of a configuration file
+```js
+{
+    "source": "data.json",          // Source from which the data should be taken. Can be either a path or URL
+    "finder": {                     // Config describing how to reach the record and how to join data
+        "path": "{n}.Organisation", // Path to join each record
+        "joinFields": {             
+            "squashed": "name",     // Path for the left part of the join (data existing in cerebrate) 
+            "squashing": "name"     // Path for the right part of the join (data coming from the source)
+        },
+        "type": "closest",          // Method to perform the join. Accept `exact` for exact string match or `closest` for a levenshtein distance
+        "levenshteinScore": 1       // The levenshtein threshold under which data will be joined
+    },
+    "target": {
+        "model": "Organisations",   // Model under which the tool operating on
+        "squashedField": "uuid"     // The field about to be overridden
+    },
+    "squashingData": {
+        "squashingField": "uuid",   // Path to access the overriding value from the record (finder.path)
+        "massage": "validateUUID"   // Optional function to be called to modify the data before the override
+    }
+}
+```
+
+By passing such configuration, difference such as `cert eu` and `cert-eu` will be detected and joined nonetheless.
+
+It should be noted that for very small strings, error could happen. For example, `cert.lu` and `cert.eu` will both have a levenshtein score of 1 and thus be joined. To avoid accidentally saving such errors, the tool propose to dump on the disk the different steps taken so that admin can later check that everything went as intended and recover mistakes manually if needed.
