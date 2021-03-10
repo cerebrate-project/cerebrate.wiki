@@ -114,11 +114,11 @@ UI.modal({
 
 3. `POSTSuccessCallback` and `POSTFailCallback`
 
-Internally relies on `APIConfirm` to POST the form contained in the modal.
-`POSTSuccessCallback` expects a function to be called after the POST operation was a success
+Internally relies on `APIConfirm` to POST the form contained in the modal. Must be used with the `rawHtml` function.
+`POSTSuccessCallback` expects a function to be called after the POST operation was a success.
 ```js
 UI.modal({
-    title: 'Confirm?',
+    rawHtml: modalHTML,
     POSTSuccessCallback: (data) => {
         console.log(data)
         location.reload()
