@@ -21,7 +21,7 @@ The simplest use case of the importer is to import organisations from a file on 
 bin/cake Importer src/Command/config/config-misp-format-organisation.json https://misp.csirt-tooling.org
 ```
 
-This is what the ** could look like this:
+This is what the *config-misp-format-organisation.json* could look like:
 ```json
 {
     "format": "json",
@@ -43,7 +43,7 @@ Notice the `sourceHeaders` which can be used to provide authentication informati
 bin/cake Importer src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
 ```
 
-This is what the *config-enisa-csirts-inventory.json* could look like this:
+This is what the *config-enisa-csirts-inventory.json* could look like:
 ```json
 {
     "format": "json",
@@ -81,7 +81,7 @@ This can be achieved using the `primary_key` parameter.
 ```bash
 bin/cake Importer --primary_key name src/Command/config/config-enisa-csirts-inventory.json https://www.enisa.europa.eu/topics/csirts-in-europe/csirt-inventory/certs-by-country-interactive-map/tool_data.json
 ```
-This is what the *config-enisa-csirts-inventory.json* could look like this:
+This is what the *config-enisa-csirts-inventory.json* could look like:
 ```js
 {
     "format": "json",
