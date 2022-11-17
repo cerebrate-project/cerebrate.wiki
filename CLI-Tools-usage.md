@@ -169,3 +169,59 @@ Even though the **importer** CLI tool support a lightweight method to override d
 By passing such configuration, difference such as `cert eu` and `cert-eu` will be detected and joined nonetheless.
 
 It should be noted that for very small strings, error could happen. For example, `cert.lu` and `cert.eu` will both have a levenshtein score of 1 and thus be joined. To avoid accidentally saving such errors, the tool propose to dump on the disk the different steps taken so that admin can later check that everything went as intended and recover mistakes manually if needed.
+
+
+# Generating summaries
+The CLI command `Summary` can be used to generate summaries about changes done for the provided amount of days.
+It will create a `txt` file in the `/tmp` directory for all organisation nationalities (or only for the given one).
+Each `txt` files will contain changes for the following data:
+- Organisations
+- Individuals
+- Users
+
+## Usage
+```bash
+$ bin/cake Summary --help
+
+Usage:
+cake summary [-d 7] [-h] [-q] [-v] [<nationality>]
+
+Options:
+
+--days, -d     The amount of days to look back in the logs
+               (default: 7)
+--help, -h     Display this help.
+--quiet, -q    Enable quiet output.
+--verbose, -v  Enable verbose output.
+
+Arguments:
+
+nationality  The organisation nationality. (optional)
+```
+
+## Example
+
+```bash
+$ bin/cake Summary Luxembourg
+$ cat /tmp/Luxembourg.txt 
+Modified users:
+Model,Action,"Editor user","Log ID",Datetime,Change
+Users,add,"admin (1)",1187,"2022-11-14 09:18:27","{""username"":""johndoe"",""organisation_id"":2,""role_id"":3,""individual_id"":4,""created"":""2022-11-14T09:18:27+00:00"",""uuid"":""27b5390c-8a44-4c67-954e-c74fdd21fa88""}"
+Users,add,"admin (1)",1192,"2022-11-14 09:24:40","{""username"":""johndoe2"",""organisation_id"":2,""role_id"":2,""individual_id"":5,""created"":""2022-11-14T09:24:40+00:00"",""uuid"":""3cdc960e-1bdc-463f-9f2f-dd780ca22f81""}"
+Users,add,"admin (1)",1195,"2022-11-14 09:37:58","{""username"":""johndoe3"",""organisation_id"":2,""role_id"":2,""individual_id"":6,""created"":""2022-11-14T09:37:58+00:00"",""uuid"":""c54bf116-549c-4828-958f-05e12cfaa76b""}"
+...
+
+Modified organisations:
+Model,Action,"Editor user","Log ID",Datetime,Change
+Organisations,edit,"admin (1)",1188,"2022-11-14 09:23:30","{""nationality"":["""",""Luxembourg""]}"
+Organisations,edit,"admin (1)",1189,"2022-11-14 09:24:06","{""nationality"":[""Luxembourg"",""""]}"
+Organisations,edit,"admin (1)",1303,"2022-11-15 10:38:19","{""nationality"":["""",""Luxembourg""]}"
+...
+
+Modified individuals:
+Model,Action,"Editor user","Log ID",Datetime,Change
+Individuals,add,"admin (1)",1185,"2022-11-14 09:18:27","{""email"":""john.doe@my-fake-org.com"",""first_name"":""John"",""last_name"":""Doe"",""uuid"":""39369a66-6d0f-461a-ae99-f9450c8839c8"",""created"":""2022-11-14T09:18:27+00:00""}"
+Individuals,add,"admin (1)",1190,"2022-11-14 09:24:40","{""email"":""john.doe2@my-fake-org.com"",""first_name"":""John2"",""last_name"":""Doe2"",""uuid"":""b56c5435-4f45-4848-ba24-568ff9004cba"",""created"":""2022-11-14T09:24:40+00:00""}"
+Individuals,add,"admin (1)",1193,"2022-11-14 09:37:58","{""email"":""john.doe3@my-fake-org.com"",""first_name"":""John3"",""last_name"":""Doe3"",
+...
+```
