@@ -191,6 +191,8 @@ Options:
 --days, -d     The amount of days to look back in the logs
                (default: 7)
 --help, -h     Display this help.
+--output, -o   The destination folder where to write the files
+               (default: /tmp)
 --quiet, -q    Enable quiet output.
 --verbose, -v  Enable verbose output.
 
@@ -202,8 +204,8 @@ nationality  The organisation nationality. (optional)
 ## Example
 
 ```bash
-$ bin/cake Summary Luxembourg
-$ cat /tmp/Luxembourg.txt 
+$ bin/cake Summary Luxembourg -o /tmp/countries
+$ cat /tmp/countries/Luxembourg.txt 
 Modified users:
 Model,Action,"Editor user","Log ID",Datetime,Change
 Users,add,"admin (1)",1187,"2022-11-14 09:18:27","{""username"":""johndoe"",""organisation_id"":2,""role_id"":3,""individual_id"":4,""created"":""2022-11-14T09:18:27+00:00"",""uuid"":""27b5390c-8a44-4c67-954e-c74fdd21fa88""}"
@@ -224,4 +226,17 @@ Individuals,add,"admin (1)",1185,"2022-11-14 09:18:27","{""email"":""john.doe@my
 Individuals,add,"admin (1)",1190,"2022-11-14 09:24:40","{""email"":""john.doe2@my-fake-org.com"",""first_name"":""John2"",""last_name"":""Doe2"",""uuid"":""b56c5435-4f45-4848-ba24-568ff9004cba"",""created"":""2022-11-14T09:24:40+00:00""}"
 Individuals,add,"admin (1)",1193,"2022-11-14 09:37:58","{""email"":""john.doe3@my-fake-org.com"",""first_name"":""John3"",""last_name"":""Doe3"",
 ...
+```
+
+Afterward, these files can, for example, be sent by email using the following script
+```bash
+#!/usr/bin/bash
+
+path="/home/john/books"
+mail_subject="Periodic summary"
+email_address="john.doe@example.test"
+
+for filename in $path/*.txt; do
+    mail -a "$filename" -s "$mail_subject" "$email_address" < /dev/null 
+done
 ```
